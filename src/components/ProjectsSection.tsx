@@ -148,8 +148,8 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
 						date: "2025",
 						description: "Cross-ecosystem project management CLI with unified workflows",
 						longDescription:
-							"Lightweight CLI tool for streamlining project discovery and workflow management across different programming languages and frameworks. Features intelligent project detection, unified command interface, and seamless environment integration. Achieves minimal configuration overhead while supporting complex multi-project workflows and ecosystem-specific build systems. Built in Go for performance and cross-platform compatibility.",
-						stack: ["Go", "TOML", "Shell", "Git"],
+          "Parkour is a project discovery and workflow management tool inspired by Emacs Projectile and zoxide. It automatically detects project roots across dozens of languages and frameworks, integrates smoothly with Unix tools like fzf, rg, and tree, and keeps track of every project you’ve touched. With commands for switching, inspecting, and summarizing projects, Parkour makes it effortless to navigate complex multi-repo environments. Built in Rust, it’s fast, lightweight, and cross-platform.",
+						stack: ["Rust", "TOML", "bash", "zsh", "fish"],
 						link: "github.com/",
 						category: "Developer Tools",
 						pinned: true,
@@ -171,7 +171,7 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
 						date: "2020",
 						description: "Ultra-lightweight X11 window manager with 2MB memory footprint",
 						longDescription:
-							"Minimalist X11 window manager optimized for performance and productivity. Features include scriptable workspace management, custom keybinding engine, and hybrid tiling/floating layouts. Achieved 2MB memory footprint (90% reduction from i3wm) while maintaining full EWMH compliance. 500+ GitHub stars and adopted by minimalist Linux community.",
+							"Minimalist X11 window manager optimized for performance and productivity. Features include scriptable workspace management, custom keybinding engine, and hybrid tiling/floating layouts. Achieved 2MB memory footprint (90% reduction from i3wm) while maintaining full EWMH compliance.",
 						stack: ["C", "libxcb", "Lua", "Xlib", "CMake", "Shell"],
 						link: "github.com/",
 						category: "Systems",
@@ -208,7 +208,7 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
 						date: "2025",
 						description: "현대 웹 기술로 구축된 포트폴리오와 블로그",
 						longDescription:
-							"Astro와 React로 구축된 성능과 접근성이 뛰어난 개인 웹사이트입니다. 한영 이중언어 블로그 시스템, 다크 모드 지원, 최적화된 에셋 전달을 제공합니다. 현대적인 빌드 도구와 CI/CD 파이프라인을 활용한 자동화된 배포를 구현했습니다. MDX를 통한 콘텐츠 관리와 코드 문법 강조 및 수식 조판을 위한 커스텀 컴포넌트를 포함합니다.",
+          "Astro와 React로 구축된 성능과 접근성이 뛰어난 개인 웹사이트입니다. 한영 이중언어 블로그 시스템, 다크 모드 지원, 최적화된 에셋 전달을 제공합니다. 현대적인 빌드 도구와 CI/CD 파이프라인을 활용한 자동화된 배포를 구현했습니다. MDX를 통한 콘텐츠 관리와 코드 문법 강조 및 수식 조판을 위한 커스텀 컴포넌트를 포함합니다.",
 						stack: ["Astro", "React", "TypeScript", "Tailwind CSS", "MDX", "GitHub Actions"],
 						link: "github.com/",
 						category: "Web",
@@ -219,8 +219,8 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
 						date: "2025",
 						description: "통합 워크플로우를 갖춘 크로스 에코시스템 프로젝트 관리 CLI",
 						longDescription:
-							"다양한 프로그래밍 언어와 프레임워크에 걸친 프로젝트 탐색과 워크플로우 관리를 간소화하는 경량 CLI 도구입니다. 지능형 프로젝트 감지, 통합 명령어 인터페이스, 원활한 환경 통합을 제공합니다. 복잡한 멀티 프로젝트 워크플로우와 에코시스템별 빌드 시스템을 지원하면서도 최소한의 설정만을 필요로 합니다. 성능과 크로스 플랫폼 호환성을 위해 Go로 개발되었습니다.",
-						stack: ["Go", "TOML", "Shell", "Git"],
+          "Parkour는 Emacs Projectile과 zoxide에서 영감을 받은 프로젝트 탐색 및 워크플로우 관리 도구입니다. 수많은 언어와 프레임워크의 프로젝트 루트를 자동으로 인식하고, fzf, rg, tree 같은 기존 Unix 도구와 통합 활용이됩니다. 방문한 프로젝트를 기록하고 전환, 통계, 상태 점검 등을 지원해, 복잡한 멀티 프로젝트 환경에서도 한 줄의 명령으로 자연스럽게 이동하고 작업할 수 있습니다. Rust로 구현되어 빠르고, 가볍고, 플랫폼 제약이 없습니다.",
+						stack: ["Rust", "TOML", "bash", "zsh", "fish"],
 						link: "github.com/",
 						category: "Systems",
 						pinned: true,
@@ -230,7 +230,7 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
 						date: "2020",
 						description: "2MB 메모리 사용량의 초경량 X11 윈도우 매니저",
 						longDescription:
-							"성능과 생산성에 최적화된 미니멀리스트 X11 윈도우 매니저입니다. 스크립트 가능한 작업 공간 관리, 커스텀 키바인딩 엔진, 하이브리드 타일링/플로팅 레이아웃을 제공합니다. i3wm 대비 90% 감소한 2MB의 메모리 사용량을 달성하면서도 완전한 EWMH 호환성을 유지합니다. GitHub 스타 500개 이상을 받았으며 미니멀리스트 Linux 커뮤니티에서 채택되었습니다.",
+							"성능과 생산성에 최적화된 미니멀리스트 X11 윈도우 매니저입니다. 스크립트 가능한 작업 공간 관리, 커스텀 키바인딩 엔진, 하이브리드 타일링/플로팅 레이아웃을 제공합니다. i3wm 대비 90% 감소한 2MB의 메모리 사용량을 달성하면서도 완전한 EWMH 호환성을 유지합니다.",
 						stack: ["C", "libxcb", "Lua", "Xlib", "CMake", "Shell"],
 						link: "github.com/",
 						category: "Systems",
@@ -241,7 +241,7 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
 						date: "2019",
 						description: "실시간 음악 적응을 위한 고성능 오디오 프레임워크",
 						longDescription:
-							"실시간 음악 적응을 위한 2ms 미만의 지연 시간을 달성한 저지연 오디오 처리 프레임워크입니다. 10개 이상의 오디오 포맷을 지원하는 모듈식 플러그인 시스템, MIDI 통합, 크로스 플랫폼 호환성을 제공합니다. 100명 이상의 개발자가 사용 중이며 Ableton Live와 FL Studio를 포함한 주요 DAW와 통합되어 있습니다.",
+							"실시간 음악 적응을 위한 2ms 미만의 지연 시간을 달성한 저지연 오디오 처리 프레임워크입니다. 10개 이상의 오디오 포맷을 지원하는 모듈식 플러그인 시스템, MIDI 통합, 크로스 플랫폼 호환성을 제공합니다.",
 						stack: ["C++", "TSAL", "JUCE", "RtAudio", "CMake", "WebAssembly"],
 						link: "lotide.github.io",
 						category: "Systems",

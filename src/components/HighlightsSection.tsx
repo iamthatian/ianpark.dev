@@ -62,16 +62,19 @@ const HighlightsSection = ({ lang }: { lang: string }) => {
 		fullStack: [
 			{ name: "React" },
 			{ name: "Python" },
+			{ name: "Java" },
+			{ name: "Spring" },
+			{ name: "Kotlin" },
 			{ name: "Javascript" },
 			{ name: "TypeScript" },
-			{ name: "SQL" },
-			{ name: "Java" },
-			{ name: "Kotlin" },
+			{ name: "PostgreSQL" },
+			{ name: "Rust" },
+			{ name: "Go" },
+			{ name: "Clean Architecture" },
+			{ name: "Bash" },
 			{ name: "TailwindCSS" },
-			{ name: "Redis" },
-			{ name: "RabbitMQ" },
 		],
-		ops: [{ name: "Docker" }, { name: "Kubernetes" }, { name: "RPC" }, { name: "Linux/Unix" }],
+		ops: [{ name: "Docker" }, {name: "Redis"}, {name: "Kafka"}, {name: "RabbitMQ"}, { name: "Kubernetes" }, {name: "Helm"}, { name: "RPC" }, { name: "Linux/Unix" }],
 	};
 	const highlights: Highlights[] =
 		lang === "en"
