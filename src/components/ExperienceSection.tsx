@@ -144,7 +144,7 @@ const ExperienceSection = ({ lang }: { lang: string }) => {
             {
               role: "Software Engineer",
               team: {
-                name: "Web & Mobile Applications Team",
+                name: "Web & Mobile Applications",
                 // link: "https://tacc.utexas.edu/about/contact/",
               },
               date: "2020.10–2023.04",
