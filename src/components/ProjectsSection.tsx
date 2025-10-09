@@ -142,15 +142,25 @@ const ProjectModal = ({
 const ProjectsSection = ({ lang }: { lang: string }) => {
 	const projects: Project[] =
 		lang === "en"
-			? [
-					{
-						title: "Parkour",
-						date: "2025",
+      ? [
+        {
+          title: "Noture",
+          date: "2025",
+          description: "Versioned, sync-aware Zettelkasten for developers",
+          longDescription: "Noture is a modern note system built for programmers who want transparency, control, and sync without compromise. It treats notes like code, complete with versioning, merge-safe sync, and offline-first operation, while embracing the Zettelkasten philosophy for interconnected, atomic ideas. Each note becomes a linkable node in your personal knowledge graph, evolving alongside your thoughts and projects. Under the hood, Noture tracks changes, resolves conflicts, and syncs seamlessly across devices, all while letting your editor stay in control.",
+          stack: ["Rust", "SQLite", "OT/CRDT"],
+          link: "github.com/duckonomy/noture",
+          category: "Knowledge Tools",
+          pinned: true
+        },
+        {
+          title: "Parkour",
+          date: "2024",
 						description: "Cross-ecosystem project management CLI with unified workflows",
 						longDescription:
           "Parkour is a project discovery and workflow management tool inspired by Emacs Projectile and zoxide. It automatically detects project roots across dozens of languages and frameworks, integrates smoothly with Unix tools like fzf, rg, and tree, and keeps track of every project you’ve touched. With commands for switching, inspecting, and summarizing projects, Parkour makes it effortless to navigate complex multi-repo environments. Built in Rust, it’s fast, lightweight, and cross-platform.",
 						stack: ["Rust", "TOML", "bash", "zsh", "fish"],
-						link: "github.com/",
+						link: "github.com/duckonomy/parkour",
 						category: "Developer Tools",
 						pinned: true,
 					},
@@ -161,7 +171,7 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
 						longDescription:
 							"Performant and accessible personal website built with Astro and React. Features a bilingual blog system (Korean/English), dark mode support, and optimized asset delivery. Utilizes modern build tools and CI/CD pipelines for automated deployment. Content managed through MDX with custom components for code syntax highlighting and math typesetting.",
 						stack: ["Astro", "React", "TypeScript", "Tailwind CSS", "MDX", "GitHub Actions"],
-						link: "github.com/",
+						link: "github.com/duckonomy/ianpark.dev",
 						category: "Web",
 						pinned: true,
 					},
@@ -173,19 +183,19 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
 						longDescription:
 							"Minimalist X11 window manager optimized for performance and productivity. Features include scriptable workspace management, custom keybinding engine, and hybrid tiling/floating layouts. Achieved 2MB memory footprint (90% reduction from i3wm) while maintaining full EWMH compliance.",
 						stack: ["C", "libxcb", "Lua", "Xlib", "CMake", "Shell"],
-						link: "github.com/",
+						link: "github.com/duckonomy/sanewm",
 						category: "Systems",
 						pinned: false,
 					},
 					{
 						title: "AI-driven posting Bot",
-						date: "2019", // Changed from 2020 to 2019 based on blog post date
+						date: "2019",
 						description:
 							"Forum bot comparing LSTM and KoGPT architectures for Korean community engagement",
 						longDescription:
 							"Experimental NLP system built for AI class final project, comparing LSTM and KoGPT 2.0 architectures for generating contextually-aware posts on DCinside forums. Features include web scraping infrastructure handling 100K+ posts and 500K+ comments, asynchronous response generation, and cultural-context awareness. Implemented with Flask/Celery for scalable deployment and RabbitMQ for message queuing.",
 						stack: ["Python", "Flask", "Celery", "RabbitMQ", "Scrapy", "KoGPT 2.0", "LSTM"],
-						link: "github.com/",
+						link: "github.com/duckonomy/cs344/tree/master/project",
 						category: "AI/ML",
 						pinned: false,
 					},
@@ -207,32 +217,42 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
 						title: "개인 웹사이트",
 						date: "2025",
 						description: "현대 웹 기술로 구축된 포트폴리오와 블로그",
-						longDescription:
+          longDescription:
           "Astro와 React로 구축된 성능과 접근성이 뛰어난 개인 웹사이트입니다. 한영 이중언어 블로그 시스템, 다크 모드 지원, 최적화된 에셋 전달을 제공합니다. 현대적인 빌드 도구와 CI/CD 파이프라인을 활용한 자동화된 배포를 구현했습니다. MDX를 통한 콘텐츠 관리와 코드 문법 강조 및 수식 조판을 위한 커스텀 컴포넌트를 포함합니다.",
-						stack: ["Astro", "React", "TypeScript", "Tailwind CSS", "MDX", "GitHub Actions"],
-						link: "github.com/",
-						category: "Web",
-						pinned: true,
-					},
-					{
-						title: "Parkour",
-						date: "2025",
-						description: "통합 워크플로우를 갖춘 크로스 에코시스템 프로젝트 관리 CLI",
-						longDescription:
+          stack: ["Astro", "React", "TypeScript", "Tailwind CSS", "MDX", "GitHub Actions"],
+          link: "github.com/duckonomy/ianpark.dev",
+          category: "Web",
+          pinned: true,
+        },
+        {
+          title: "Noture",
+          date: "2025",
+          description: "개발자를 위한 버전 관리형 지식 노트 시스템",
+          longDescription: "Noture는 노트를 코드처럼 다루는 개발자 지향 노트 시스템입니다. 버전 관리와 충돌 없는 동기화를 지원하며, 오프라인 상태에서도 작동합니다. 젯텔카스텐(Zettelkasten) 구조를 기반으로 각 노트가 서로 연결되어 하나의 지식 네트워크를 형성합니다. 모든 변경 사항은 추적되고, 충돌은 자동으로 해결되며, 사용하는 편집기(Emacs, Vim 등)와 자연스럽게 연동됩니다.",
+          stack: ["Rust", "SQLite", "OT/CRDT"],
+          link: "github.com/duckonomy/noture",
+          category: "Knowledge Tools",
+          pinned: true
+        },
+        {
+          title: "Parkour",
+          date: "2025",
+          description: "통합 워크플로우를 갖춘 크로스 에코시스템 프로젝트 관리 CLI",
+          longDescription:
           "Parkour는 Emacs Projectile과 zoxide에서 영감을 받은 프로젝트 탐색 및 워크플로우 관리 도구입니다. 수많은 언어와 프레임워크의 프로젝트 루트를 자동으로 인식하고, fzf, rg, tree 같은 기존 Unix 도구와 통합 활용이됩니다. 방문한 프로젝트를 기록하고 전환, 통계, 상태 점검 등을 지원해, 복잡한 멀티 프로젝트 환경에서도 한 줄의 명령으로 자연스럽게 이동하고 작업할 수 있습니다. Rust로 구현되어 빠르고, 가볍고, 플랫폼 제약이 없습니다.",
-						stack: ["Rust", "TOML", "bash", "zsh", "fish"],
-						link: "github.com/",
-						category: "Systems",
-						pinned: true,
-					},
-					{
-						title: "SaneWM",
-						date: "2020",
-						description: "2MB 메모리 사용량의 초경량 X11 윈도우 매니저",
+          stack: ["Rust", "TOML", "bash", "zsh", "fish"],
+          link: "github.com/duckonomy/parkour",
+          category: "Systems",
+          pinned: true,
+        },
+        {
+          title: "SaneWM",
+          date: "2020",
+          description: "2MB 메모리 사용량의 초경량 X11 윈도우 매니저",
 						longDescription:
 							"성능과 생산성에 최적화된 미니멀리스트 X11 윈도우 매니저입니다. 스크립트 가능한 작업 공간 관리, 커스텀 키바인딩 엔진, 하이브리드 타일링/플로팅 레이아웃을 제공합니다. i3wm 대비 90% 감소한 2MB의 메모리 사용량을 달성하면서도 완전한 EWMH 호환성을 유지합니다.",
 						stack: ["C", "libxcb", "Lua", "Xlib", "CMake", "Shell"],
-						link: "github.com/",
+						link: "github.com/duckonomy/sanewm",
 						category: "Systems",
 						pinned: false,
 					},
@@ -254,7 +274,7 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
 						longDescription:
 							"AI 수업 기말 프로젝트로 개발된 실험적 NLP 시스템으로, 디시인사이드 포럼의 맥락 인식 게시물 생성을 위한 LSTM과 KoGPT 2.0 아키텍처를 비교 분석했습니다. 10만 개 이상의 게시물과 50만 개 이상의 댓글을 처리하는 웹 스크래핑 인프라, 비동기 응답 생성, 문화적 맥락 인식 기능을 포함합니다. 확장 가능한 배포를 위해 Flask/Celery로 구현되었으며 RabbitMQ를 메시지 큐잉에 활용했습니다.",
 						stack: ["Python", "Flask", "Celery", "RabbitMQ", "Scrapy", "KoGPT 2.0", "LSTM"],
-						link: "github.com/",
+						link: "github.com/duckonomy/cs344/tree/master/project",
 						category: "AI/ML",
 						pinned: false,
 					},
