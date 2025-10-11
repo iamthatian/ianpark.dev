@@ -154,13 +154,13 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
           pinned: true
         },
         {
-          title: "Parkour",
+          title: "Pado",
           date: "2024",
 						description: "Cross-ecosystem project management CLI with unified workflows",
 						longDescription:
-          "Parkour is a project discovery and workflow management tool inspired by Emacs Projectile and zoxide. It automatically detects project roots across dozens of languages and frameworks, integrates smoothly with Unix tools like fzf, rg, and tree, and keeps track of every project you’ve touched. With commands for switching, inspecting, and summarizing projects, Parkour makes it effortless to navigate complex multi-repo environments. Built in Rust, it’s fast, lightweight, and cross-platform.",
+          "Pado is a project discovery and workflow management tool inspired by Emacs Projectile and zoxide. It automatically detects project roots across dozens of languages and frameworks, integrates smoothly with Unix tools like fzf, rg, and tree, and keeps track of every project you’ve touched. With commands for switching, inspecting, and summarizing projects, Pado makes it effortless to navigate complex multi-repo environments. Built in Rust, it’s fast, lightweight, and cross-platform.",
 						stack: ["Rust", "TOML", "bash", "zsh", "fish"],
-						link: "github.com/duckonomy/parkour",
+						link: "github.com/duckonomy/pado",
 						category: "Developer Tools",
 						pinned: true,
 					},
@@ -235,13 +235,13 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
           pinned: true
         },
         {
-          title: "Parkour",
+          title: "Pado",
           date: "2025",
           description: "통합 워크플로우를 갖춘 크로스 에코시스템 프로젝트 관리 CLI",
           longDescription:
-          "Parkour는 Emacs Projectile과 zoxide에서 영감을 받은 프로젝트 탐색 및 워크플로우 관리 도구입니다. 수많은 언어와 프레임워크의 프로젝트 루트를 자동으로 인식하고, fzf, rg, tree 같은 기존 Unix 도구와 통합 활용이됩니다. 방문한 프로젝트를 기록하고 전환, 통계, 상태 점검 등을 지원해, 복잡한 멀티 프로젝트 환경에서도 한 줄의 명령으로 자연스럽게 이동하고 작업할 수 있습니다. Rust로 구현되어 빠르고, 가볍고, 플랫폼 제약이 없습니다.",
+          "Pado는 Emacs Projectile과 zoxide에서 영감을 받은 프로젝트 탐색 및 워크플로우 관리 도구입니다. 수많은 언어와 프레임워크의 프로젝트 루트를 자동으로 인식하고, fzf, rg, tree 같은 기존 Unix 도구와 통합 활용이됩니다. 방문한 프로젝트를 기록하고 전환, 통계, 상태 점검 등을 지원해, 복잡한 멀티 프로젝트 환경에서도 한 줄의 명령으로 자연스럽게 이동하고 작업할 수 있습니다. Rust로 구현되어 빠르고, 가볍고, 플랫폼 제약이 없습니다.",
           stack: ["Rust", "TOML", "bash", "zsh", "fish"],
-          link: "github.com/duckonomy/parkour",
+          link: "github.com/duckonomy/pado",
           category: "Systems",
           pinned: true,
         },
