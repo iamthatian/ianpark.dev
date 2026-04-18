@@ -2,13 +2,14 @@
 import PageLayout from "@/layouts/Base.astro";
 import MyLink from "@/components/MyLink";
 import { getLangFromUrl, useTranslations } from "@/i18n/utils";
-import { FileUser, Mail } from "lucide-react";
+import { FileUser } from "lucide-react";
 import ExperienceSection from "@/components/ExperienceSection";
 import HighlightsSection from "@/components/HighlightsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import EducationSection from "@/components/EducationSection";
 import LeadershipSection from "@/components/LeadershipSection";
 import Section from "@/components/about/PorfolioSection.astro";
+import InlineEmailReveal from "@/components/about/InlineEmailReveal";
 import Intro from "@/components/layout/Intro.astro";
 
 const meta = {
@@ -52,16 +53,18 @@ const t = useTranslations(lang);
 			</div>
 			<div class="text-base sm:text-base">
 				{t("contact.prefix")}
-				<MyLink href="mailto:ian@ianpark.dev">
-					ian@ianpark.dev
-					<Mail className="ml-1 inline-block h-4 w-4" />
-				</MyLink>
+				{" "}
+				<InlineEmailReveal
+					client:load
+					revealLabel={t("contact.reveal")}
+					copyLabel={t("contact.copy")}
+					copiedLabel={t("contact.copied")}
+				/>
+				{t("contact.or")}
 
-				{" "}{t("contact.or")}
-
-				<MyLink href=`${lang === "en" ? "/resume.pdf" : "/resume-kr.pdf" }`>
-				CV
-				<FileUser className="ml-1 inline-block h-4 w-4" />
+				<MyLink href={`${lang === "en" ? "/resume.pdf" : "/resume-kr.pdf"}`}>
+					CV
+					<FileUser className="ml-1 inline-block h-4 w-4" />
 				</MyLink>
 
 				{t("contact.portfolio")}

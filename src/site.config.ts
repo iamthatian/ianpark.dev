@@ -3,6 +3,9 @@ import type { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
 	author: "Ian Park",
+	contact: {
+		publicEmail: "ian@ianpark.dev",
+	},
 	date: {
 		locale: "en-US",
 		options: {

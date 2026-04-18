@@ -2,6 +2,9 @@ import type { tags } from "./content.config";
 
 export interface SiteConfig {
 	author: string;
+	contact: {
+		publicEmail: string;
+	};
 	date: {
 		locale: string | string[] | undefined;
 		options: Intl.DateTimeFormatOptions;

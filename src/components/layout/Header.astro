@@ -19,7 +19,10 @@ const lang = getLangFromUrl(Astro.url);
 const translatePath = useTranslatedPath(lang);
 ---
 
-<header class="group relative my-8 flex select-none items-center justify-between font-bold sm:mb-2">
+<header
+	class="group relative my-8 flex select-none items-center justify-between font-bold sm:mb-2"
+	data-pagefind-ignore
+>
 	<div
 		class="nav-container relative flex items-center rounded-lg p-1 font-logo text-lg font-bold text-logo-foreground"
 		data-nav-container

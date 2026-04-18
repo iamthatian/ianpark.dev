@@ -22,6 +22,7 @@ const {
 const baseClasses = "mt-6 sm:mt-16 ";
 const titleClasses = "font-serif text-xl font-medium sm:text-2xl text-accent-foreground";
 const homeStatementClasses = "site-home-content font-fun text-2xl sm:text-2xl";
+const mailHref = Astro.url.pathname.startsWith("/ko") ? "/ko/about#now" : "/about#now";
 ---
 
 <div class:list={[baseClasses, className]}>
@@ -68,7 +69,7 @@ const homeStatementClasses = "site-home-content font-fun text-2xl sm:text-2xl";
 					transition:name="site-social"
 					transition:animate="initial"
 				>
-					<SocialList />
+					<SocialList mailHref={mailHref} />
 				</div>
 			)
 		}

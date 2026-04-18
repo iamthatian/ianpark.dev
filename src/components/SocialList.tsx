@@ -1,9 +1,14 @@
 import { SiGithub, SiBluesky, SiX, SiInstagram, SiRss } from "@icons-pack/react-simple-icons";
 import { MailIcon } from "lucide-react";
 
-const SocialList = () => {
+interface SocialListProps {
+	mailHref: string;
+}
+
+const SocialList = ({ mailHref }: SocialListProps) => {
+
 	return (
-		<div className="site-social mt-1 flex flex-wrap gap-x-2">
+		<div className="site-social mt-1 flex flex-wrap gap-x-2" data-pagefind-ignore>
 			<a className="my-link-no-icon" href="https://github.com/" rel="noreferrer" target="_blank">
 				<div className="flex flex-col justify-center">
 					<SiGithub className="h-4 w-4" />
@@ -38,7 +43,7 @@ const SocialList = () => {
 					<span className="sr-only">BlueSky</span>
 				</div>
 			</a>
-			<a className="my-link-no-icon" href="mailto:ian@ianpark.dev" rel="noreferrer" target="_blank">
+			<a className="my-link-no-icon" href={mailHref}>
 				<div className="flex flex-col justify-center">
 					<MailIcon className="h-4 w-4" />
 					<span className="sr-only">Mail</span>

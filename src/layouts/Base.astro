@@ -151,7 +151,7 @@ const lang = getLangFromUrl(Astro.url);
 			<ThemeProvider />
 			<SkipLink />
 			<Header type={type} post={post} />
-			<main id="main">
+			<main id="main" data-pagefind-body>
 				<slot />
 			</main>
 			<Footer type={type} />
