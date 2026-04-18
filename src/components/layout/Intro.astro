@@ -65,6 +65,8 @@ const homeStatementClasses = "site-home-content font-fun text-2xl sm:text-2xl";
 				<div
 					class:list={["mt-0 w-fit", { "animate-slideIn opacity-0": animate }]}
 					style={animate ? "--slideIn-delay: 50ms" : ""}
+					transition:name="site-social"
+					transition:animate="initial"
 				>
 					<SocialList />
 				</div>

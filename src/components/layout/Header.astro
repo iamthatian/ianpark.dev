@@ -21,8 +21,11 @@ const translatePath = useTranslatedPath(lang);
 
 <header class="group relative my-8 flex select-none items-center justify-between font-bold sm:mb-2">
 	<div
-		class="nav-container flex rounded-lg bg-logo p-1 font-logo text-lg font-bold text-logo-foreground"
+		class="nav-container relative flex items-center rounded-lg p-1 font-logo text-lg font-bold text-logo-foreground"
+		data-nav-container
 	>
+		<div class="nav-bg absolute inset-0 rounded-lg bg-logo" data-nav-bg aria-hidden="true"></div>
+		<div class="nav-content relative z-10 flex items-center whitespace-nowrap">
 		{
 			type === "home" && (
 				<div class="nav-static">
@@ -89,6 +92,7 @@ const translatePath = useTranslatedPath(lang);
 				</div>
 			)
 		}
+		</div>
 	</div>
 	<div class="flex">
 		<!-- <Search client:load /> -->
@@ -111,77 +115,28 @@ const translatePath = useTranslatedPath(lang);
 	}
 
 	.nav-container {
-		view-transition-name: nav-container;
 		font-synthesis: none; /* Prevent synthetic font variants */
 	}
 
-	:root::view-transition-container(nav-container) {
-		animation: 0.15s cubic-bezier(0.4, 0, 0.2, 1) both morphWidth;
-	}
-
-	@keyframes content-fade {
-		from {
-			opacity: 1;
-		}
-		to {
-			opacity: 1;
-		}
-	}
-
-	::view-transition-old(nav-container),
-	::view-transition-new(nav-container) {
-		animation: none;
-		height: 100%;
-		transform-origin: left;
-		border-radius: 0.5rem;
-		overflow: hidden;
-	}
-
 	.nav-static {
-		view-transition-name: nav-static;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 	}
 
 	.nav-dynamic {
-		view-transition-name: nav-dynamic;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 	}
 
-	::view-transition-old(nav-static),
-	::view-transition-new(nav-static) {
-		/* animation: none; */
-		animation: 0.15s cubic-bezier(0.4, 0, 0.2, 1) both content-fade;
-		transform-origin: left;
+	.nav-bg-animating {
+		transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+		transform-origin: left center;
+		will-change: transform;
 	}
 
-	::view-transition-old(nav-dynamic) {
-		animation: 0.15s cubic-bezier(0.4, 0, 0.2, 1) both fadeOut;
-	}
-
-	::view-transition-new(nav-dynamic) {
-		animation: 0.15s cubic-bezier(0.4, 0, 0.2, 1) both fadeIn;
-	}
-
-	@keyframes morphWidth {
-		from {
-			transform: scaleX(0.9);
-		}
-		to {
-			transform: scaleX(1);
-		}
-	}
-
-	@keyframes fadeOut {
-		to {
-			opacity: 0;
-		}
-	}
-
-	@keyframes fadeIn {
-		from {
-			opacity: 0;
+	@media (prefers-reduced-motion: reduce) {
+		.nav-bg-animating {
+			transition: none;
 		}
 	}
 </style>

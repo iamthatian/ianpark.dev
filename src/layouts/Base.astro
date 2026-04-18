@@ -51,6 +51,96 @@ const lang = getLangFromUrl(Astro.url);
 			type={type}
 		/>
 		<ClientRouter fallback="animate" />
+		<script is:inline>
+			(() => {
+				const NAV_SELECTOR = "[data-nav-container]";
+				const NAV_BG_SELECTOR = "[data-nav-bg]";
+				let previousWidth = null;
+
+				const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+				const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+				if ("scrollRestoration" in history) {
+					history.scrollRestoration = "manual";
+				}
+
+				const getEffectiveTheme = () => {
+					const storedTheme =
+						typeof localStorage !== "undefined" ? localStorage.getItem("theme") : null;
+					if (storedTheme === "light" || storedTheme === "dark") {
+						return storedTheme;
+					}
+					return prefersDark.matches ? "dark" : "light";
+				};
+
+				const applyThemeToDocument = (doc) => {
+					if (!doc?.documentElement) return;
+					doc.documentElement.dataset.theme = getEffectiveTheme();
+				};
+
+				const getNavWidth = () => {
+					const nav = document.querySelector(NAV_SELECTOR);
+					if (!nav) return null;
+					return nav.getBoundingClientRect().width;
+				};
+
+				const cleanup = (navBg) => {
+					navBg.classList.remove("nav-bg-animating");
+					navBg.style.transform = "";
+				};
+
+
+				document.addEventListener("astro:before-swap", (event) => {
+					applyThemeToDocument(event.newDocument);
+					previousWidth = getNavWidth();
+				});
+
+				document.addEventListener("astro:after-swap", () => {
+					if (!window.location.hash) {
+						window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+					}
+					if (previousWidth === null) return;
+					if (reduceMotionQuery.matches) {
+						previousWidth = null;
+						return;
+					}
+
+					const nav = document.querySelector(NAV_SELECTOR);
+					const navBg = document.querySelector(NAV_BG_SELECTOR);
+					if (!nav || !navBg) {
+						previousWidth = null;
+						return;
+					}
+
+					const nextWidth = nav.getBoundingClientRect().width;
+					if (Math.abs(nextWidth - previousWidth) < 1) {
+						previousWidth = null;
+						return;
+					}
+
+					const startScale = previousWidth / nextWidth;
+					if (!Number.isFinite(startScale) || startScale <= 0) {
+						previousWidth = null;
+						return;
+					}
+
+					navBg.classList.remove("nav-bg-animating");
+					navBg.style.transform = `scaleX(${startScale})`;
+					navBg.getBoundingClientRect();
+
+					requestAnimationFrame(() => {
+						navBg.classList.add("nav-bg-animating");
+						navBg.style.transform = "scaleX(1)";
+					});
+
+					const onEnd = () => cleanup(navBg);
+					navBg.addEventListener("transitionend", onEnd, { once: true });
+					setTimeout(() => cleanup(navBg), 300);
+
+					previousWidth = null;
+				});
+
+			})();
+		</script>
 	</head>
 	<!-- NOTE: transition for theme toggle -->
 	<body

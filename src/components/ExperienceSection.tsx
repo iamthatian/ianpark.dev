@@ -187,7 +187,8 @@ const ExperienceSection = ({ lang }: { lang: string }) => {
 									name: "Wind Engineering Laboratory",
                 link: "https://calvin.edu/people/fred-haan",
               },
-              date: "2019.06–2020.09",
+              // date: "2019.06–2020.09",
+              date: "2019–2020",
               highlights: [
                 {
                   summary: "NSF-Funded Research Platform for Natural Disaster Analysis Automation",
@@ -330,7 +331,8 @@ const ExperienceSection = ({ lang }: { lang: string }) => {
 									name: "Dr. Fred Haan",
 									link: "https://calvin.edu/people/fred-haan",
               },
-              date: "2019.06–2020.09",
+              // date: "2019.06–2020.09",
+              date: "2019–2020",
               highlights: [
                 {
                   summary: "자연재해 분석 자동화 연구 플랫폼 개발",

@@ -2,21 +2,21 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import { siteConfig } from "@/site.config";
 
 export async function getAllPosts(lang: string) {
-	try {
-		const posts = await getCollection("post", (post) => {
-			const [postLang] = post.id.split("/");
+  try {
+    const posts = await getCollection("post", (post) => {
+      const [postLang] = post.id.split("/");
 
-			const isKorean = (postLang === "ko" || postLang === "kr") && lang === "ko";
-			const isEnglish = postLang === "en" && lang === "en";
-			const matchesLanguage = isKorean || isEnglish;
+      const isKorean = (postLang === "ko" || postLang === "kr") && lang === "ko";
+      const isEnglish = postLang === "en" && lang === "en";
+      const matchesLanguage = isKorean || isEnglish;
 
-			return matchesLanguage && (!post.data.draft || import.meta.env.DEV);
-		});
+      return matchesLanguage && (!post.data.draft || import.meta.env.DEV);
+    });
 
-		return posts;
-	} catch (error) {
-		return [];
-	}
+    return posts;
+  } catch (error) {
+    return [];
+  }
 }
 
 export function getPostSortDate(post: CollectionEntry<"post">) {
