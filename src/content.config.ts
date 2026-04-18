@@ -1,5 +1,6 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const VALID_TAGS = ["software", "tools", "life"] as const;
 
@@ -42,10 +43,7 @@ const note = defineCollection({
 	loader: glob({ base: "./src/content/note", pattern: "**/*.{md,mdx}" }),
 	schema: baseSchema.extend({
 		description: z.string().optional(),
-		publishDate: z
-			.string()
-			.datetime()
-			.transform((val) => new Date(val)),
+		publishDate: z.iso.datetime().transform((val) => new Date(val)),
 		// language: z.enum(["en", "ko"]),
 		hasTranslation: z.boolean().default(false), // New field
 	}),
