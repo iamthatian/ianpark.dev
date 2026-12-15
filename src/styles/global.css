@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source("../");
+@config "../../tailwind.config.ts";
 
 @layer base {
 	:root,
@@ -155,19 +154,6 @@
 
 .collapsible-content {
 	transition: grid-template-rows 300ms ease;
-}
-
-.hidden-class {
-	@apply animate-collapse animate-expand;
-}
-
-::view-transition-old(post-title-*),
-::view-transition-new(post-title-*) {
-	mix-blend-mode: normal;
-	animation: none;
-	height: 100%;
-	object-fit: cover;
-	opacity: 1;
 }
 
 .astro-code {

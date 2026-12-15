@@ -20,7 +20,7 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 
 <BaseLayout meta={{ articleDate, description, title, type }} post={post} headings={headings}>
 	<div class="post-content mb-16 mt-6 sm:mt-16 lg:flex">
-		<article class="mx-0 flex-grow text-pretty break-words sm:mx-0 sm:w-full" data-pagefind-body>
+		<article class="mx-0 grow text-pretty break-words sm:mx-0 sm:w-full" data-pagefind-body>
 			<div id="blog-hero" class="mb-8 sm:mb-0">
 				<Masthead content={post} readingTime={readingTime} />
 			</div>
@@ -39,7 +39,7 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 		text-decoration-line: none;
 		opacity: 0;
 		transition: 0.2s;
-		@apply text-muted-foreground;
+		color: hsl(var(--muted-foreground));
 	}
 
 	.anchor:hover .anchor-link {

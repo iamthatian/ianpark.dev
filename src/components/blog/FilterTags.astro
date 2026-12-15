@@ -19,8 +19,7 @@ const { t, lang } = Astro.props;
 	{lang === "en" ? " and " : ""}
 	<button
 		data-tag="life"
-		class=`${lang === "en" ? "-mr-2" : ""} my-link tag-filter text-faded-foreground underline underline-offset-4 transition-colors duration-200 `
-		}
+		class={`${lang === "en" ? "-mr-2" : ""} my-link tag-filter text-faded-foreground underline underline-offset-4 transition-colors duration-200`}
 	>
 		{t("posts.life")}
 	</button>
