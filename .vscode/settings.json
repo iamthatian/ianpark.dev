@@ -11,7 +11,7 @@
 		"source.organizeImports": "never",
 		"source.organizeImports.biome": "explicit",
 		"source.fixAll": "never",
-		"quickfix.biome": "explicit"
+		"source.fixAll.biome": "explicit"
 	},
 	"[markdown]": {
 		"editor.wordWrap": "on"

@@ -45,8 +45,8 @@ const HighlightCard = ({ highlight }: { highlight: Highlights }) => {
 			<CardContent className="mt-2 w-full px-0 pb-0">
 				<div className="space-y-4">
 					<div className="flex w-full flex-wrap gap-2">
-						{highlight.skills.map((skill, skillIndex) => (
-							<Badge key={skillIndex} variant="secondary">
+						{highlight.skills.map((skill) => (
+							<Badge key={skill.name} variant="secondary">
 								{skill.name}
 							</Badge>
 						))}
@@ -117,8 +117,8 @@ const HighlightsSection = ({ lang }: { lang: string }) => {
 	return (
 		<div className="space-y-6">
 			<div className="relative mb-0 grid grid-cols-1 gap-4 [grid-auto-rows:auto] md:grid-cols-1">
-				{highlights.map((highlight, index) => (
-					<HighlightCard key={index} highlight={highlight} />
+				{highlights.map((highlight) => (
+					<HighlightCard key={highlight.title} highlight={highlight} />
 				))}
 			</div>
 
@@ -134,8 +134,8 @@ const HighlightsSection = ({ lang }: { lang: string }) => {
 				</CardHeader>
 				<CardContent className="px-0 pb-0">
 					<div className="grid gap-6 md:grid-cols-2">
-						{languages.map((language, index) => (
-							<div key={index} className="space-y-2">
+						{languages.map((language) => (
+							<div key={language.name} className="space-y-2">
 								<div className="flex items-center justify-between">
 									<div>
 										<span className="text-sm font-semibold text-accent-foreground">

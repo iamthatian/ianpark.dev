@@ -60,8 +60,8 @@ const LeadershipSection = ({ lang }: { lang: string }) => {
 			<div className="group">
 				<div className="relative">
 					<div className="space-y-8">
-						{leadershipRoles.map((role, index) => (
-							<div key={index} className="relative">
+						{leadershipRoles.map((role) => (
+							<div key={role.organization} className="relative">
 								<div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-4">
 									<div className="min-w-0 flex-auto">
 										<div>
@@ -81,8 +81,8 @@ const LeadershipSection = ({ lang }: { lang: string }) => {
 
 										<div className="mt-2">
 											<ul className="space-y-2">
-												{role.achievements.map((achievement, achievementIndex) => (
-													<li key={achievementIndex} className="flex items-start gap-x-2">
+												{role.achievements.map((achievement) => (
+													<li key={achievement} className="flex items-start gap-x-2">
 														<span className="mt-2 h-1 w-1 flex-none rounded-full bg-ring" />
 														<span className="text-pretty">{achievement}</span>
 													</li>

@@ -105,7 +105,8 @@ const meta = {
 		const grid = document.getElementById("perspective-grid") as HTMLElement;
 
 		function handleMovement(x: number, y: number) {
-			const rect = container!.getBoundingClientRect();
+			if (!container) return;
+			const rect = container.getBoundingClientRect();
 			const normalizedX = (x - rect.left) / rect.width - 0.5;
 			const normalizedY = (y - rect.top) / rect.height - 0.5;
 

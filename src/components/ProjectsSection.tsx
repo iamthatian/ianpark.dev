@@ -94,8 +94,8 @@ const ProjectModal = ({
 							<div className="mt-4">
 								<h3 className="mb-2 font-medium text-accent-foreground">Technologies</h3>
 								<div className="flex flex-wrap gap-2">
-									{project.stack.map((tech, index) => (
-										<Badge key={index} variant="secondary">
+									{project.stack.map((tech) => (
+										<Badge key={tech} variant="secondary">
 											{tech}
 										</Badge>
 									))}
@@ -346,8 +346,8 @@ const ProjectsSection = ({ lang }: { lang: string }) => {
 
 const ProjectGrid = ({ projects, lang }: { projects: Project[]; lang: string }) => (
 	<div className="group/list relative mb-0 grid grid-cols-1 gap-y-0 md:grid-cols-1">
-		{projects.map((project, index) => (
-			<ProjectModal key={index} project={project} lang={lang}>
+		{projects.map((project) => (
+			<ProjectModal key={project.link} project={project} lang={lang}>
 				<Card className="group relative -ml-4 cursor-pointer rounded-lg border-none p-4 px-2 shadow-none transition-all duration-200 hover:bg-accent hover:!opacity-100 group-hover/list:opacity-50">
 					<CardHeader className="p-0 pb-3">
 						<div className="flex items-start justify-between">
@@ -365,8 +365,8 @@ const ProjectGrid = ({ projects, lang }: { projects: Project[]; lang: string }) 
 					</CardHeader>
 					<CardContent className="p-0">
 						<div className="flex flex-wrap gap-2">
-							{project.stack.map((tech, techIndex) => (
-								<Badge className="" key={techIndex} variant="secondary">
+							{project.stack.map((tech) => (
+								<Badge className="" key={tech} variant="secondary">
 									{tech}
 								</Badge>
 							))}
