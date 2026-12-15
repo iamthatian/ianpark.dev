@@ -4,7 +4,7 @@ import PostPreview from "@/components/blog/PostPreview.astro";
 import FilterTags from "@/components/blog/FilterTags.astro";
 import { getAllPosts, groupPostsByYear, sortMDByDate } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
-import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+import { getLangFromUrl, getTranslations } from "@/i18n/utils";
 import Intro from "@/components/layout/Intro.astro";
 //
 // export const getStaticPaths = async () => {
@@ -51,7 +51,7 @@ const meta = {
 const groupedByYear = groupPostsByYear(posts);
 const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 const lang = getLangFromUrl(Astro.url) || "en";
-const t = useTranslations(lang);
+const t = getTranslations(lang);
 ---
 
 <PageLayout meta={meta}>

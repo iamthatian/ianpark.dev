@@ -1,6 +1,6 @@
 ---
 import PageLayout from "@/layouts/Base.astro";
-import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+import { getLangFromUrl, getTranslations } from "@/i18n/utils";
 import ExperienceSection from "@/components/ExperienceSection";
 import HighlightsSection from "@/components/HighlightsSection";
 import ProjectsSection from "@/components/ProjectsSection";
@@ -26,7 +26,7 @@ export async function getStaticPaths() {
 }
 
 const lang = getLangFromUrl(Astro.url) || "en";
-const t = useTranslations(lang);
+const t = getTranslations(lang);
 ---
 
 <PageLayout meta={meta}>

@@ -8,12 +8,6 @@ function getSystemTheme() {
 
 function getUserPref() {
   const storedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
-  if (storedTheme === "system") return getSystemTheme();
-  return storedTheme || getSystemTheme();
-}
-
-function getUserPref() {
-  const storedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
   // Default to system if no theme is stored
   return storedTheme || "system";
 }
@@ -56,7 +50,7 @@ document.addEventListener("theme-change", (e) => {
 });
 
 // listen for prefers-color-scheme change
-lightModePref.addEventListener("change", (e) => {
+lightModePref.addEventListener("change", () => {
   // Only update if the user has selected "system" theme
   if (localStorage.getItem("theme") === "system") {
     setTheme("system");

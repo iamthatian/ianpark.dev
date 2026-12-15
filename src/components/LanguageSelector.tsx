@@ -31,7 +31,7 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({ type, post }) => {
 		const segments = path.split("/").filter(Boolean);
 		const firstSegment = segments[0];
 		return typeof firstSegment === "string" && firstSegment in languages
-			? "/" + segments.slice(1).join("/")
+			? `/${segments.slice(1).join("/")}`
 			: path;
 	};
 
@@ -84,14 +84,13 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({ type, post }) => {
 				className="z-50 min-w-[8rem] overflow-hidden rounded-md border-0 bg-popover p-1 text-popover-foreground shadow-md"
 			>
 				{Object.entries(languages).map(([lang, label]) => (
-					<DropdownMenuItem key={lang} className="flex items-center justify-between p-0">
-						<button
-							className="flex w-full cursor-pointer items-center justify-between px-2 py-1.5"
-							onClick={() => handleLanguageSelect(lang)}
-						>
-							<span>{label}</span>
-							{currentLang === lang && <Check className="ml-2 h-4 w-4" />}
-						</button>
+					<DropdownMenuItem
+						key={lang}
+						className="flex w-full cursor-pointer items-center justify-between px-2 py-1.5"
+						onSelect={() => handleLanguageSelect(lang)}
+					>
+						<span>{label}</span>
+						{currentLang === lang && <Check className="ml-2 h-4 w-4" />}
 					</DropdownMenuItem>
 				))}
 			</DropdownMenuContent>

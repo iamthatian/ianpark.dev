@@ -13,10 +13,10 @@ interface Props {
 }
 
 const { type, post } = Astro.props;
-import { getLangFromUrl, useTranslatedPath } from "@/i18n/utils";
+import { getLangFromUrl, getTranslatedPath } from "@/i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
-const translatePath = useTranslatedPath(lang);
+const translatePath = getTranslatedPath(lang);
 ---
 
 <header

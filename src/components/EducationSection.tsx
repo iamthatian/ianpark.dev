@@ -52,9 +52,9 @@ const EducationSection = ({ lang }: { lang: string }) => {
 							{lang === "en" ? "Relevant Coursework" : "주요 수강 과목"}
 						</div>
 						<div className="grid w-full grid-cols-1 gap-2">
-							{relevantCourses.map((course, index) => (
+							{relevantCourses.map((course) => (
 								<div
-									key={index}
+									key={course.code}
 									className="flex w-full items-center justify-between rounded-md px-0 py-0"
 								>
 									<div className="flex items-center gap-2">
@@ -73,8 +73,8 @@ const EducationSection = ({ lang }: { lang: string }) => {
 								{lang === "en" ? "Awards & Honors" : "수상 및 장학금"}
 							</div>
 							<ul className="w-full space-y-2">
-								{awards.map((award, index) => (
-									<li key={index} className="flex items-start gap-x-2">
+								{awards.map((award) => (
+									<li key={award} className="flex items-start gap-x-2">
 										<span className="mt-2 h-1 w-1 flex-none rounded-full bg-ring" />
 										<span>{award}</span>
 									</li>

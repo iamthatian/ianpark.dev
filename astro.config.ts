@@ -13,7 +13,7 @@ import remarkDirective from "remark-directive"; /* Handle ::: directives as node
 import { remarkReadingTime } from "./src/plugins/remark-reading-time";
 // import { rehypeCustomLinks } from "./src/plugins/rehype-custom-links";
 
-import rehypePrettyCode from "rehype-pretty-code";
+import rehypePrettyCode, { type CharsElement, type LineElement } from "rehype-pretty-code";
 
 // Rehype plugins
 import rehypeUnwrapImages from "rehype-unwrap-images";
@@ -127,15 +127,15 @@ export default defineConfig({
 								feedbackDuration: 3_000,
 							}),
 						],
-						onVisitLine(node: any) {
+						onVisitLine(node: LineElement) {
 							if (node.children.length === 0) {
 								node.children = [{ type: "text", value: " " }];
 							}
 						},
-						onVisitHighlightedLine(node: any) {
-							node.properties.className.push("highlighted");
+						onVisitHighlightedLine(node: LineElement) {
+							node.properties.className = [...(node.properties.className ?? []), "highlighted"];
 						},
-						onVisitHighlightedWord(node: any) {
+						onVisitHighlightedChars(node: CharsElement) {
 							node.properties.className = ["word"];
 						},
 					},

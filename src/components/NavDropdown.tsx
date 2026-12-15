@@ -48,17 +48,13 @@ const NavDropdown = ({ currentText, menuItems, menuClassString }: NavDropdownPro
 				align="start"
 				sideOffset={8}
 			>
-				{menuItems.map((menuItem, index) => (
+				{menuItems.map((menuItem) => (
 					<DropdownMenuItem
-						key={index}
-						className="p-0 font-logo text-lg font-bold text-logo-foreground hover:bg-inherit hover:text-inherit sm:hover:bg-logo-accent sm:hover:text-logo-accent-foreground"
+						key={menuItem.url}
+						onSelect={() => handleNavigation(menuItem.url)}
+						className="w-full px-3 py-2 text-left font-logo text-lg font-bold text-logo-foreground hover:bg-inherit hover:text-inherit sm:hover:bg-logo-accent sm:hover:text-logo-accent-foreground"
 					>
-						<button
-							className="w-full px-3 py-2 text-left"
-							onClick={() => handleNavigation(menuItem.url)}
-						>
-							{menuItem.text}
-						</button>
+						{menuItem.text}
 					</DropdownMenuItem>
 				))}
 			</DropdownMenuContent>

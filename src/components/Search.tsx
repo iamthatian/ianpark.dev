@@ -57,7 +57,7 @@ const ElegantSearch = () => {
 						window.pagefindUI = new PagefindUI({
 							element: "#search-content",
 							baseUrl: import.meta.env.BASE_URL,
-							bundlePath: import.meta.env.BASE_URL.replace(/\/$/, "") + "/pagefind/",
+							bundlePath: `${import.meta.env.BASE_URL.replace(/\/$/, "")}/pagefind/`,
 							showImages: false,
 							showSubResults: true,
 						});
@@ -72,6 +72,7 @@ const ElegantSearch = () => {
 	return (
 		<div className="font-serif">
 			<button
+				type="button"
 				onClick={() => setIsOpen(true)}
 				className="flex h-9 w-9 items-center justify-center rounded-md transition-all hover:bg-accent"
 				aria-label="Open search"
@@ -81,7 +82,9 @@ const ElegantSearch = () => {
 
 			{isOpen && (
 				<div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24">
-					<div
+					<button
+						type="button"
+						aria-label="Close search"
 						className="fixed inset-0 bg-zinc-950/50 backdrop-blur-sm"
 						onClick={() => setIsOpen(false)}
 					/>

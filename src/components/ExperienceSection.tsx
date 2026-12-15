@@ -353,8 +353,8 @@ const ExperienceSection = ({ lang }: { lang: string }) => {
 	return (
 		<div className="space-y-12 md:space-y-16">
 			<div className="relative" ref={containerRef}>
-				{experience.map((company, index) => (
-					<div key={index} className="group relative mb-12 last-of-type:mb-4">
+				{experience.map((company) => (
+					<div key={company.company} className="group relative mb-12 last-of-type:mb-4">
 						<div className="px-0 pb-1 pt-0">
 							<h2 className="font-serif text-base font-semibold text-accent-foreground">
 								{company.company}
@@ -362,9 +362,9 @@ const ExperienceSection = ({ lang }: { lang: string }) => {
 						</div>
 
 						<div className="space-y-8">
-							{company.positions.map((position, posIndex) => (
+							{company.positions.map((position) => (
 								<div
-									key={posIndex}
+									key={`${position.role}-${position.date}`}
 									className="relative"
 									ref={position.current ? currentPositionRef : null}
 									data-current={position.current}
@@ -394,9 +394,9 @@ const ExperienceSection = ({ lang }: { lang: string }) => {
 											<div className="mt-4 space-y-4">
 												{position.techStack && (
 													<div className="flex flex-wrap gap-2">
-														{position.techStack.map((tech, techIndex) => (
+														{position.techStack.map((tech) => (
 															<Badge
-																key={techIndex}
+																key={tech}
 																variant="secondary"
 																className="border-0 text-xs"
 															>
@@ -409,16 +409,16 @@ const ExperienceSection = ({ lang }: { lang: string }) => {
 												<ul className="space-y-4 md:pr-4">
 													{position.highlights &&
 														position.highlights.length > 0 &&
-														position.highlights.map((highlight, highlightIndex) => (
-															<li key={highlightIndex} className="space-y-2">
+														position.highlights.map((highlight) => (
+															<li key={highlight.summary} className="space-y-2">
 																<div className="flex items-start gap-x-2">
 																	<span className="font-normal text-accent-foreground">
 																		{highlight.summary}
 																	</span>
 																</div>
 																<ul className="ml-0 space-y-1">
-																	{highlight.details.map((detail, detailIndex) => (
-																		<li key={detailIndex} className="flex items-start gap-x-2 pl-0">
+																	{highlight.details.map((detail) => (
+																		<li key={detail} className="flex items-start gap-x-2 pl-0">
 																			<span className="mt-2 h-1 w-1 flex-none rounded-full bg-ring" />
 																			<span className="text-pretty">{detail}</span>
 																		</li>

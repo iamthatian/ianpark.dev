@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@/layouts/Base.astro";
 import MyLink from "@/components/MyLink";
-import { getLangFromUrl, useTranslations, useTranslatedPath } from "@/i18n/utils";
+import { getLangFromUrl, getTranslations, getTranslatedPath } from "@/i18n/utils";
 import Intro from "@/components/layout/Intro.astro";
 
 export async function getStaticPaths() {
@@ -9,8 +9,8 @@ export async function getStaticPaths() {
 }
 
 const lang = getLangFromUrl(Astro.url) || "en";
-const t = useTranslations(lang);
-const translatePath = useTranslatedPath(lang);
+const t = getTranslations(lang);
+const translatePath = getTranslatedPath(lang);
 ---
 
 <BaseLayout meta={{ title: t("about.title"), type: "home" }}>

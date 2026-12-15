@@ -3,7 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import { getPostSortDate } from "@/data/post";
 import type { HTMLTag, Polymorphic } from "astro/types";
 import FormattedDate from "../FormattedDate.astro";
-import { getLangFromUrl, useTranslatedPath } from "@/i18n/utils";
+import { getLangFromUrl, getTranslatedPath } from "@/i18n/utils";
 
 type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 	post: CollectionEntry<"post">;
@@ -16,12 +16,12 @@ const dateOptions: Intl.DateTimeFormatOptions = {
 	month: "2-digit",
 };
 const lang = getLangFromUrl(Astro.url) || "en";
-const translatePath = useTranslatedPath(lang);
+const translatePath = getTranslatedPath(lang);
 
 const [, ...slugParts] = post.id.split("/");
 const slug = slugParts.join("/");
 
-const postUrl = translatePath("/posts/" + slug, lang);
+const postUrl = translatePath(`/posts/${slug}`);
 ---
 
 <Tag data-tags={JSON.stringify(post.data.tags)}>

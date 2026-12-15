@@ -14,7 +14,7 @@ export async function getAllPosts(lang: string) {
     });
 
     return posts;
-  } catch (error) {
+  } catch {
     return [];
   }
 }
