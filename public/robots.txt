@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ianpark.dev/sitemap-index.xml

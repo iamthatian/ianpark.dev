@@ -1,25 +1,15 @@
+import typography from "@tailwindcss/typography";
+import animate from "tailwindcss-animate";
 import type { Config } from "tailwindcss";
-import { fontFamily } from "tailwindcss/defaultTheme";
+import defaultTheme from "tailwindcss/defaultTheme";
 import plugin from "tailwindcss/plugin";
 
 export default {
-	content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
-	safelist: ["animate-expand", "animate-collapse"], // Ensure these classes aren’t purged
-	corePlugins: {
-		// disable some core plugins as they are included in the css, even when unused
-		borderOpacity: false,
-		fontVariantNumeric: false,
-		ringOffsetColor: false,
-		ringOffsetWidth: false,
-		scrollSnapType: false,
-		textOpacity: false,
-		touchAction: false,
-	},
 	darkMode: ["class", '[data-theme="dark"]'],
 	// darkMode: ['selector', '[data-theme="dark"]'],
 	plugins: [
-		require("@tailwindcss/typography"),
-		require("tailwindcss-animate"),
+		typography,
+		animate,
 		plugin(({ addComponents }) => {
 			addComponents({
 				".my-link": {
@@ -119,20 +109,15 @@ export default {
 			},
 			fontFamily: {
 				// Add any custom fonts here
-				// sans: [...fontFamily.sans],
-				sans: ["Inter Variable", ...fontFamily.sans],
-				serif: ['"Source Serif 4 Variable"', ...fontFamily.serif], // Note the extra quotes
-				mono: ["JetBrains Mono Variable", ...fontFamily.mono],
-				fun: ["Alice", ...fontFamily.serif],
-				logo: ["Playfair Display Variable", ...fontFamily.serif],
-				italic: ["Newsreader", ...fontFamily.serif],
+				// sans: [...defaultTheme.fontFamily.sans],
+				sans: ["Inter Variable", ...defaultTheme.fontFamily.sans],
+				serif: ['"Source Serif 4 Variable"', ...defaultTheme.fontFamily.serif], // Note the extra quotes
+				mono: ["JetBrains Mono Variable", ...defaultTheme.fontFamily.mono],
+				fun: ["Alice", ...defaultTheme.fontFamily.serif],
+				logo: ["Playfair Display Variable", ...defaultTheme.fontFamily.serif],
+				italic: ["Newsreader", ...defaultTheme.fontFamily.serif],
 			},
-			// transitionProperty: {
-			//   height: "height",
-			// },
-			// @ts-expect-error
-			// Remove above once tailwindcss exposes theme type
-			typography: (theme) => ({
+			typography: ({ theme }) => ({
 				DEFAULT: {
 					css: {
 						"h1, h2, h3, h4, h5, h6": {
@@ -252,22 +237,22 @@ export default {
 				},
 				baseProse: {
 					css: {
-						"--tw-prose-body": theme("colors.foreground / 1"),
-						"--tw-prose-bold": theme("colors.accent.foreground / 1"),
-						"--tw-prose-bullets": theme("colors.ring / 1"),
-						"--tw-prose-counters": theme("colors.ring / 1"),
-						"--tw-prose-code": theme("colors.foreground / 1"),
-						"--tw-prose-headings": theme("colors.accent.foreground / 1"),
+						"--tw-prose-body": theme("colors.foreground"),
+						"--tw-prose-bold": theme("colors.accent.foreground"),
+						"--tw-prose-bullets": theme("colors.ring"),
+						"--tw-prose-counters": theme("colors.ring"),
+						"--tw-prose-code": theme("colors.foreground"),
+						"--tw-prose-headings": theme("colors.accent.foreground"),
 						"--tw-prose-hr": "0.5px solid #666",
-						"--tw-prose-links": theme("colors.foreground / 1"),
-						"--tw-prose-quotes": theme("colors.muted.foreground / 1"),
+						"--tw-prose-links": theme("colors.foreground"),
+						"--tw-prose-quotes": theme("colors.muted.foreground"),
 						"--tw-prose-th-borders": "#666",
 					},
 				},
 				sm: {
 					css: {
 						code: {
-							fontSize: theme("fontSize.sm")[0],
+							fontSize: "0.875rem",
 							fontWeight: "400",
 						},
 					},
