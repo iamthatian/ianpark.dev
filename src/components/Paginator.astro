@@ -1,0 +1,27 @@
+---
+import type { Page } from "astro";
+type Props = Pick<Page["url"], "prev" | "next">;
+const { prev, next } = Astro.props;
+---
+
+{
+	(prev || next) && (
+		<nav aria-label="Writings pages" class="my-8 flex justify-center gap-2 text-xs sm:text-base">
+			{prev && (
+				<a rel="prev" href={prev} class="py-2 hover:underline">
+					Previous
+				</a>
+			)}
+			{prev && next && (
+				<span aria-hidden="true" class="py-2">
+					/
+				</span>
+			)}
+			{next && (
+				<a rel="next" href={next} class="py-2 hover:underline">
+					Next
+				</a>
+			)}
+		</nav>
+	)
+}

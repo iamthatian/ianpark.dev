@@ -1,75 +1,31 @@
 import { type CollectionEntry, getCollection } from "astro:content";
-import { siteConfig } from "@/site.config";
+import { menuLinks, siteConfig } from "@/site-config";
 
-export async function getAllPosts(lang: string) {
-  try {
-    const posts = await getCollection("post", (post) => {
-      const [postLang] = post.id.split("/");
+type Post = CollectionEntry<"post">;
 
-      const isKorean = (postLang === "ko" || postLang === "kr") && lang === "ko";
-      const isEnglish = postLang === "en" && lang === "en";
-      const matchesLanguage = isKorean || isEnglish;
-
-      return matchesLanguage && (!post.data.draft || import.meta.env.DEV);
-    });
-
-    return posts;
-  } catch {
-    return [];
-  }
+export function postPath(post: Post) {
+	return `${menuLinks.posts.path}${post.slug}/`;
 }
 
-export function getPostSortDate(post: CollectionEntry<"post">) {
-	return siteConfig.sortPostsByUpdatedDate && post.data.updatedDate !== undefined
-		? new Date(post.data.updatedDate)
-		: new Date(post.data.publishDate);
+export function getPostSortDate({ data }: Post) {
+	return siteConfig.sortPostsByUpdatedDate && data.updatedDate
+		? data.updatedDate
+		: data.publishDate;
 }
 
-/** sort post by date (by siteConfig.sortPostsByUpdatedDate), desc.*/
-export function sortMDByDate(posts: CollectionEntry<"post">[]) {
-	return posts.sort((a, b) => {
-		const aDate = getPostSortDate(a).valueOf();
-		const bDate = getPostSortDate(b).valueOf();
-		return bDate - aDate;
-	});
+export async function getAllPosts() {
+	const posts = await getCollection("post", ({ data }) => import.meta.env.DEV || !data.draft);
+	return posts.sort((a, b) => getPostSortDate(b).getTime() - getPostSortDate(a).getTime());
 }
 
-/** groups posts by year (based on option siteConfig.sortPostsByUpdatedDate), using the year as the key
- *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
- */
-export function groupPostsByYear(posts: CollectionEntry<"post">[]) {
-	return posts.reduce<Record<string, CollectionEntry<"post">[]>>((acc, post) => {
-		const year = getPostSortDate(post).getFullYear();
-		if (!acc[year]) {
-			acc[year] = [];
-		}
-		acc[year]?.push(post);
-		return acc;
-	}, {});
+// Map preserves the archive's descending order, including across year boundaries.
+export function groupPostsByYear(posts: Post[]) {
+	const groups = new Map<number, Post[]>();
+	for (const post of posts) {
+		const year = getPostSortDate(post).getUTCFullYear();
+		const group = groups.get(year);
+		if (group) group.push(post);
+		else groups.set(year, [post]);
+	}
+	return Array.from(groups);
 }
-
-/** returns all tags created from posts (inc duplicate tags)
- *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
- *  */
-// export function getAllTags(posts: CollectionEntry<"post">[]) {
-// 	return posts.flatMap((post) => [...post.data.tags]);
-// }
-
-/** returns all unique tags created from posts
- *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
- *  */
-// export function getUniqueTags(posts: CollectionEntry<"post">[]) {
-// 	return [...new Set(getAllTags(posts))];
-// }
-
-/** returns a count of each unique tag - [[tagName, count], ...]
- *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
- *  */
-// export function getUniqueTagsWithCount(posts: CollectionEntry<"post">[]): [string, number][] {
-// 	return [
-// 		...getAllTags(posts).reduce(
-// 			(acc, t) => acc.set(t, (acc.get(t) ?? 0) + 1),
-// 			new Map<string, number>(),
-// 		),
-// 	].sort((a, b) => b[1] - a[1]);
-// }

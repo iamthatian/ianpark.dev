@@ -1,48 +1,46 @@
 ---
-import { type CollectionEntry, render } from "astro:content";
-import BaseLayout from "@/layouts/Base.astro";
+import type { CollectionEntry } from "astro:content";
+
 import Masthead from "@/components/blog/Masthead.astro";
+import TOC from "@/components/blog/TOC.astro";
+import PageLayout from "@/layouts/Base.astro";
 
 interface Props {
 	post: CollectionEntry<"post">;
 }
 
 const { post } = Astro.props;
-const {
-	data: { description, publishDate, title, updatedDate },
-} = post;
-
-const { headings, remarkPluginFrontmatter } = await render(post);
-const type = "post";
-const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
-const readingTime: string = remarkPluginFrontmatter.readingTime;
+const { description, ogImage, publishDate, title, updatedDate } = post.data;
+const { Content, headings, remarkPluginFrontmatter } = await post.render();
 ---
 
-<BaseLayout meta={{ articleDate, description, title, type }} post={post} headings={headings}>
-	<div class="post-content mb-16 mt-6 sm:mt-16 lg:flex">
-		<article class="mx-0 grow text-pretty break-words sm:mx-0 sm:w-full" data-pagefind-body>
-			<div id="blog-hero" class="mb-8 sm:mb-0">
-				<Masthead content={post} readingTime={readingTime} />
-			</div>
-			<div class="prose prose-baseProse mt-16 leading-7 sm:leading-7">
-				<slot />
-			</div>
-		</article>
-	</div>
-</BaseLayout>
+<PageLayout meta={{ type: "post", publishDate, updatedDate, description, title, ogImage }}>
+	<TOC headings={headings} />
+	<article class="reveal mb-16 mt-6 break-words [--delay:100ms] sm:mt-16" data-pagefind-body>
+		<div id="blog-hero" class="mb-8 sm:mb-0">
+			<Masthead data={post.data} minutesRead={remarkPluginFrontmatter.minutesRead} />
+		</div>
+		<div
+			class="prose prose-sm prose-baseProse text-base leading-7 prose-headings:mt-20 prose-headings:text-base prose-headings:font-semibold prose-kbd:px-2 prose-kbd:py-0.5 prose-code:rounded prose-code:border-neutral-300 prose-code:px-1 prose-code:align-middle prose-code:text-xs prose-code:font-bold prose-code:before:hidden prose-code:after:hidden dark:prose-code:border-neutral-600 sm:mt-12 sm:prose-headings:mb-2 sm:prose-headings:text-lg [&>.footnotes]:text-xs sm:[&>.footnotes]:text-sm"
+		>
+			<Content />
+		</div>
+	</article>
+</PageLayout>
 
 <style is:global>
 	.anchor-link {
-		display: inline-flex; /* Changed from inline-block */
-		align-items: center; /* Added for vertical centering */
+		display: inline-block;
 		margin-left: 0.25rem;
 		text-decoration-line: none;
 		opacity: 0;
 		transition: 0.2s;
-		color: hsl(var(--muted-foreground));
+		@apply text-textColorFaded;
 	}
 
-	.anchor:hover .anchor-link {
+	.anchor:hover .anchor-link,
+	.anchor-link:focus-visible {
+		transition: 0.4s;
 		opacity: 1;
 	}
 
@@ -51,8 +49,40 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 		width: 0.7rem;
 	}
 
-	/* Remove header for footnotes */
 	#footnote-label {
 		display: none;
+	}
+
+	.footnotes:before {
+		content: "";
+		border-top: 1px solid grey;
+		width: 50%;
+		display: block;
+		margin: 0 auto;
+		margin-top: 4.5rem;
+		margin-bottom: 4rem;
+	}
+
+	.footnotes > ol > li {
+		margin-top: 0rem;
+		margin-bottom: 0rem;
+	}
+
+	.prose em,
+	.prose blockquote {
+		font-family: "EB Garamond Variable", serif;
+		font-size: 1.13rem;
+		font-weight: 400;
+		font-style: italic;
+	}
+
+	.prose blockquote {
+		@apply text-textColor;
+		padding-inline: 2rem;
+	}
+
+	.prose blockquote > p::before,
+	.prose blockquote > p::after {
+		content: none;
 	}
 </style>

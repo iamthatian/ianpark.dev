@@ -1,145 +1,97 @@
 ---
-// import Search from "../Search.astro";
-// import Search from "../Search.tsx";
-// import ThemeToggle from "../ThemeToggle.astro";
-import ThemeToggle from "../ThemeToggle.tsx";
-import LanguageSelector from "@/components/LanguageSelector.tsx";
-import Logo from "./Logo.astro";
-import type { CollectionEntry } from "astro:content";
+import { menuLinks } from "@/site-config";
+import type { SiteMeta } from "@/types";
+import Search from "../Search.astro";
+import ThemeToggle from "../ThemeToggle.astro";
 
 interface Props {
-	type: string;
-	post?: CollectionEntry<"post"> | undefined;
+	type: SiteMeta["type"];
 }
 
-const { type, post } = Astro.props;
-import { getLangFromUrl, getTranslatedPath } from "@/i18n/utils";
-
-const lang = getLangFromUrl(Astro.url);
-const translatePath = getTranslatedPath(lang);
+const { type } = Astro.props;
+const { home, posts, about } = menuLinks;
+const section = type === "posts" || type === "about" ? menuLinks[type] : undefined;
+const button = "inline-block rounded-md p-1 pr-1.5 transition sm:hover:bg-neutral-700";
 ---
 
-<header
-	class="group relative my-8 flex select-none items-center justify-between font-bold sm:mb-2"
-	data-pagefind-ignore
->
-	<div
-		class="nav-container relative flex items-center rounded-lg p-1 font-logo text-lg font-bold text-logo-foreground"
-		data-nav-container
+<header class="relative my-8 flex select-none items-center justify-between sm:mb-2">
+	<nav
+		aria-label="Site"
+		class="flex rounded-lg bg-black px-1 py-0.5 text-base italic text-neutral-100 dark:bg-neutral-800"
 	>
-		<div class="nav-bg absolute inset-0 rounded-lg bg-logo" data-nav-bg aria-hidden="true"></div>
-		<div class="nav-content relative z-10 flex items-center whitespace-nowrap">
 		{
-			type === "home" && (
-				<div class="nav-static">
-					<Logo baseText="~" isMenu={false} translatePath={translatePath} url="/" />
-				</div>
+			type === "post" || type === "404" ? (
+				<a
+					href={posts.path}
+					aria-label="Back to Writings"
+					class="inline-block rounded-md px-2 py-1 transition sm:hover:bg-neutral-700"
+				>
+					..
+				</a>
+			) : (
+				<a
+					href={home.path}
+					aria-label="IP home"
+					aria-current={type === "home" ? "page" : undefined}
+					class={button}
+				>
+					IP
+				</a>
 			)
 		}
-
 		{
-			type === "404" && (
-				<div class="nav-static">
-					<Logo baseText="~" isMenu={false} translatePath={translatePath} url="/" />
-				</div>
+			section && (
+				<>
+					<span aria-hidden="true" class="p-1 pr-1.5">
+						/
+					</span>
+					<details id="section-menu" class="relative">
+						<summary class:list={[button, "cursor-pointer list-none"]}>{section.title}</summary>
+						<div class="absolute z-10 mt-2 w-max rounded-md bg-black py-1 shadow-lg dark:bg-neutral-800">
+							{[about, posts].map((link) => (
+								<a
+									href={link.path}
+									aria-current={section === link ? "page" : undefined}
+									class="mx-1 block rounded px-1 py-1 pr-2.5 text-neutral-100 transition hover:bg-neutral-700 dark:text-neutral-300"
+								>
+									{link.title}
+								</a>
+							))}
+						</div>
+					</details>
+				</>
 			)
 		}
-
-		{
-			type === "posts" && (
-				<div class="nav-dynamic">
-					<Logo
-						baseText="~"
-						currentText="Posts"
-						isMenu={true}
-						translatePath={translatePath}
-						url="/"
-					/>
-				</div>
-			)
-		}
-
-		{
-			type === "post" && (
-				<div class="nav-static">
-					<Logo baseText="··" isMenu={false} translatePath={translatePath} url="/posts" />
-				</div>
-			)
-		}
-
-		{
-			type === "about" && (
-				<div class="nav-dynamic">
-					<Logo
-						baseText="~"
-						currentText="About"
-						isMenu={true}
-						translatePath={translatePath}
-						url="/"
-					/>
-				</div>
-			)
-		}
-
-		{
-			!(
-				type === "404" ||
-				type === "home" ||
-				type === "posts" ||
-				type === "post" ||
-				type === "tag" ||
-				type === "about"
-			) && (
-				<div class="nav-static">
-					<Logo baseText="··" isMenu={false} translatePath={translatePath} url="/" />
-				</div>
-			)
-		}
-		</div>
-	</div>
+	</nav>
 	<div class="flex">
-		<!-- <Search client:load /> -->
-		<ThemeToggle client:load />
-		<LanguageSelector type={type} post={post} client:load />
+		<Search />
+		<ThemeToggle />
 	</div>
 </header>
 
-<style is:global>
-	/* Ensure font is loaded before animations */
-	@font-face {
-		font-family: "Playfair Display Variable", serif;
-		font-display: block; /* This ensures the font is shown only when loaded */
+<style>
+	nav {
+		font-family: "Lobster", system-ui;
 	}
-
-	/* Preserve font during transitions */
-	::view-transition-old(*),
-	::view-transition-new(*) {
-		font-family: "Playfair Display Variable", serif;
-	}
-
-	.nav-container {
-		font-synthesis: none; /* Prevent synthetic font variants */
-	}
-
-	.nav-static {
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-	}
-
-	.nav-dynamic {
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-	}
-
-	.nav-bg-animating {
-		transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
-		transform-origin: left center;
-		will-change: transform;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.nav-bg-animating {
-			transition: none;
-		}
+	summary::-webkit-details-marker {
+		display: none;
 	}
 </style>
+
+<script>
+	function closeOutside(event: Event) {
+		const menu = document.querySelector<HTMLDetailsElement>("#section-menu[open]");
+		if (menu && !event.composedPath().includes(menu)) menu.open = false;
+	}
+
+	document.addEventListener("click", closeOutside);
+	document.addEventListener("focusin", closeOutside);
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape") return;
+		const menu = document.querySelector<HTMLDetailsElement>("#section-menu[open]");
+		if (menu) {
+			menu.open = false;
+			menu.querySelector("summary")?.focus();
+		}
+	});
+</script>

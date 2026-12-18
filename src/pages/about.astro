@@ -1,0 +1,11 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+import { menuLinks } from "@/site-config";
+---
+
+<PageLayout meta={{ title: menuLinks.about.title, type: "about", description: "About" }}>
+	<div class="my-16 space-y-6 leading-relaxed">
+		<h1 class="title text-xl">{menuLinks.about.title}</h1>
+		<p>Under Construction</p>
+	</div>
+</PageLayout>

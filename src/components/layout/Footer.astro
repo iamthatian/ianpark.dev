@@ -1,61 +1,48 @@
 ---
-import ScrollToTopButton from "@/components/ScrollToTopButton";
-import { siteConfig } from "@/site.config";
-const url = new URL(Astro.request.url);
-const year = new Date().getFullYear();
+import { menuLinks, siteConfig } from "@/site-config";
+import type { SiteMeta } from "@/types";
+
+interface Props {
+	type: SiteMeta["type"];
+}
 
 const { type } = Astro.props;
+const { home, posts } = menuLinks;
+const parent = type === "post" ? posts : type === "posts" ? home : undefined;
 ---
 
 <footer
-	class="mb-8 mt-auto flex w-full flex-row items-center justify-between gap-y-2 text-center align-top font-normal text-accent-foreground sm:mb-16"
-	data-pagefind-ignore
+	class="mb-8 mt-auto flex w-full items-center justify-between text-center font-semibold text-neutral-500 dark:text-neutral-400 sm:mb-16"
 >
-	<div class="me-0">
-		<a
-			aria-current={url.pathname === "/" ? "page" : false}
-			class="relative inline-block items-center text-sm grayscale hover:filter-none"
-			href="/"
-		>
-			&copy;
-			<span class="">{siteConfig.author}</span>
-			{year}.
-		</a>
-	</div>
-
-	<div class="font-logo flex select-none justify-center font-bold text-logo-foreground">
-		{type === "post" && <ScrollToTopButton client:load />}
-
-		{
-			type === "posts" && (
-				<a aria-current={false} href="/">
-					<span class="mr-1 inline-block h-10 w-9 rounded-md bg-logo p-1 px-2.5 text-lg transition sm:hover:bg-logo-accent">
-						··
-					</span>
-				</a>
-			)
-		}
-
+	<a
+		class="text-sm font-normal"
+		href={home.path}
+		aria-current={type === "home" ? "page" : undefined}
+	>
+		&copy; {siteConfig.author}
+		{new Date().getFullYear()}.
+	</a>
+	<nav aria-label="Page navigation" class="flex select-none gap-1">
 		{
 			type === "post" && (
-				<a aria-current={false} href="/posts">
-					<span class="mr-1 inline-block h-10 w-9 rounded-md bg-logo p-1 px-2.5 text-lg transition sm:hover:bg-logo-accent">
-						··
-					</span>
+				<a href="#top" aria-label="Back to top">
+					^
 				</a>
 			)
 		}
-
 		{
-			type !== "home" && (
-				<a aria-current={false} href="/">
-					<span class="inline-block h-10 w-9 rounded-md bg-logo p-1 px-2.5 text-lg transition sm:hover:bg-logo-accent">
-						~
-					</span>
+			parent && (
+				<a href={parent.path} aria-label={`Back to ${parent.title}`}>
+					..
 				</a>
 			)
 		}
-
-		{type === "home" && <span class="font-italic font-light italic">Life is Awesome</span>}
-	</div>
+		<a href={home.path} aria-label="Home">~</a>
+	</nav>
 </footer>
+
+<style>
+	nav a {
+		@apply inline-block rounded-md bg-black px-2.5 py-1 text-base text-white transition dark:bg-neutral-800 sm:hover:bg-neutral-700 sm:dark:hover:bg-neutral-700;
+	}
+</style>

@@ -1,9 +1,9 @@
-import { getAllPosts } from "@/data/post";
-import { siteConfig } from "@/site.config";
+import { getAllPosts, postPath } from "@/data/post";
+import { siteConfig } from "@/site-config";
 import rss from "@astrojs/rss";
 
 export const GET = async () => {
-	const posts = await getAllPosts("en");
+	const posts = await getAllPosts();
 
 	return rss({
 		title: siteConfig.title,
@@ -13,7 +13,7 @@ export const GET = async () => {
 			title: post.data.title,
 			description: post.data.description,
 			pubDate: post.data.publishDate,
-			link: `posts/${post.id}`,
+			link: postPath(post),
 		})),
 	});
 };

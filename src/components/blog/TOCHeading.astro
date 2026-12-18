@@ -1,0 +1,27 @@
+---
+import type { TocItem } from "@/utils/generateToc";
+interface Props {
+	heading: TocItem;
+	index: number;
+}
+const {
+	heading: { children, slug, text },
+	index,
+} = Astro.props;
+---
+
+<li class="reveal reveal-row ms-2" style={{ "--delay": `${(index + 1) * 40}ms` }}>
+	<a
+		class="mt-3 block break-words text-sm underline decoration-neutral-300 underline-offset-4 hover:text-accent"
+		href={`#${slug}`}>{text}</a
+	>
+	{
+		children.length > 0 && (
+			<ul class="ms-2">
+				{children.map((child, i) => (
+					<Astro.self heading={child} index={i} />
+				))}
+			</ul>
+		)
+	}
+</li>

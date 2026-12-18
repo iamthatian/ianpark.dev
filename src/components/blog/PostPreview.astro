@@ -1,54 +1,29 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { getPostSortDate } from "@/data/post";
-import type { HTMLTag, Polymorphic } from "astro/types";
+import { getPostSortDate, postPath } from "@/data/post";
 import FormattedDate from "../FormattedDate.astro";
-import { getLangFromUrl, getTranslatedPath } from "@/i18n/utils";
 
-type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
+interface Props {
 	post: CollectionEntry<"post">;
-};
+}
 
-const { as: Tag = "div", post } = Astro.props;
-const postDate = getPostSortDate(post);
-const dateOptions: Intl.DateTimeFormatOptions = {
-	day: "2-digit",
-	month: "2-digit",
-};
-const lang = getLangFromUrl(Astro.url) || "en";
-const translatePath = getTranslatedPath(lang);
-
-const [, ...slugParts] = post.id.split("/");
-const slug = slugParts.join("/");
-
-const postUrl = translatePath(`/posts/${slug}`);
+const { post } = Astro.props;
 ---
 
-<Tag data-tags={JSON.stringify(post.data.tags)}>
-	<a
-		href={postUrl}
-		data-astro-prefetch
-		class="block w-full rounded-md py-0.5 hover:bg-muted sm:px-2"
+<a
+	class="group flex w-full justify-between gap-2 rounded-md px-2 py-0.5 text-base transition focus-visible:text-textColor sm:w-fit sm:flex-wrap sm:justify-normal sm:hover:bg-neutral-100 sm:hover:text-neutral-900 dark:sm:hover:bg-neutral-800 dark:sm:hover:text-neutral-100"
+	data-astro-prefetch
+	href={postPath(post)}
+>
+	<span
+		class="decoration-neutral-300 group-hover:underline dark:font-medium dark:decoration-neutral-700"
 	>
-		<div class="flex w-full flex-row justify-between sm:justify-between sm:gap-2">
-			<div class="flex-1">
-				<div class="inline-block">
-					<span class="line-clamp-1 font-serif text-base dark:font-medium sm:text-base">
-						{post.data.draft && <span class="opacity-60 dark:font-bold">(draft)</span>}
-						<span class="text-accent-foreground">
-							{post.data.title}
-						</span>
-					</span>
-				</div>
-				<span class="line-clamp-1 text-sm text-muted-foreground">
-					{post.data.description}
-				</span>
-			</div>
-			<div class="flex items-center">
-				<span class="text-sm text-faded-foreground sm:m-auto sm:items-center sm:text-sm">
-					<FormattedDate date={postDate} dateTimeOptions={dateOptions} />
-				</span>
-			</div>
-		</div>
-	</a>
-</Tag>
+		{post.data.draft && <span class="text-red-500 dark:font-bold">(Draft) </span>}
+		{post.data.title}
+	</span>
+	<FormattedDate
+		class="text-textColorFaded"
+		date={getPostSortDate(post)}
+		dateTimeOptions={{ day: "2-digit", month: "2-digit" }}
+	/>
+</a>

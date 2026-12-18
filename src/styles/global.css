@@ -1,116 +1,45 @@
-@import "tailwindcss" source("../");
-@config "../../tailwind.config.ts";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @layer base {
 	:root,
 	:root[data-theme="light"] {
 		color-scheme: light;
-
-		/* Base colors */
-		--background: 0 0% 100%;
-		--foreground: 0 0% 35%;
-
-		/* Subtle variations */
-		--muted: 0 0% 96%; /* Subtle background */
-		--muted-foreground: 0 0% 50%; /* Subtle text */
-
-		--faded: 0 0% 90%; /* Subtle background */
-		--faded-foreground: 0 0% 65%; /* Subtle text */
-
-		--card: 0 0% 100%;
-		--card-foreground: 0 0% 35%;
-
-		--popover: 0 0% 100%;
-		--popover-foreground: 0 0% 7%;
-
-		--primary: 0 0% 7%;
-		--primary-foreground: 0 0% 100%;
-
-		--secondary: 0 0% 96%; /* Slightly off-white for hover */
-		--secondary-foreground: 0 0% 7%;
-
-		--accent: 0 0% 94%; /* Very subtle accent */
-		--accent-foreground: 0 0% 7%;
-
-		--destructive: 0 84% 60%; /* Keeping error state distinct */
-		--destructive-foreground: 0 0% 98%;
-
-		--border: 0 0% 92%; /* Subtle border */
-		--input: 0 0% 92%;
-		--ring: 0 0% 85%; /* Subtle focus ring */
-
-		--logo: 0 0% 0%;
-		--logo-foreground: 0 0% 97%;
-		--logo-accent: 0 0% 25%;
-		--logo-accent-foreground: 0 0% 100%;
-
-		--radius: 0.5rem;
+		--theme-bg: 0deg 0% 100%;
+		--theme-link: 0deg 0% 60%;
+		--theme-text: 0deg 0% 25%;
+		--theme-text-faded: 0deg 0% 45%;
+		--theme-accent-2: 0deg 0% 20%;
+		--theme-accent: 0deg 0% 80%;
+		--theme-quote: 0deg 0% 30%;
 	}
 
 	:root[data-theme="dark"] {
 		color-scheme: dark;
-
-		/* Base colors */
-		--background: 0 0% 7%; /* #111111 */
-		--foreground: 0 0% 78%; /* Nearly white */
-
-		/* Subtle variations */
-		--muted: 0 0% 12%; /* Subtle background */
-		--muted-foreground: 0 0% 60%; /* Subtle text */
-
-		/* UI elements with low contrast with each other */
-		--faded: 0 0% 25%; /* More for UI elements */
-		--faded-foreground: 0 0% 50%; /* Subtle text */
-
-		--card: 0 0% 7%;
-		--card-foreground: 0 0% 78%;
-
-		--popover: 0 0% 11%;
-		--popover-foreground: 0 0% 98%;
-
-		--primary: 0 0% 98%;
-		--primary-foreground: 0 0% 7%;
-
-		--secondary: 0 0% 18%; /* Slightly lighter for hover */
-		--secondary-foreground: 0 0% 80%;
-
-		--accent: 0 0% 12%; /* Very subtle accent */
-		--accent-foreground: 0 0% 90%;
-
-		--destructive: 0 62% 30%; /* Keeping error state distinct */
-		--destructive-foreground: 0 0% 98%;
-
-		--border: 0 0% 19%; /* Subtle border */
-		--input: 0 0% 14%;
-		--ring: 0 0% 25%; /* Subtle focus ring */
-		--logo: 0 0% 13%;
-		--logo-foreground: 0 0% 97%;
-		--logo-accent: 0 0% 25%;
-		--logo-accent-foreground: 0 0% 100%;
-	}
-
-	html,
-	body {
-		background-color: hsl(var(--background));
-	}
-
-	::view-transition-old(root),
-	::view-transition-new(root) {
-		background-color: hsl(var(--background));
+		--theme-bg: 0deg 0% 10%;
+		--theme-link: 0deg 0% 60%;
+		--theme-text: 220deg 3% 75%;
+		--theme-text-faded: 0deg 0% 60%;
+		--theme-accent: 0deg 0% 80%;
+		--theme-accent-2: 0deg 0% 73%;
+		--theme-quote: 0deg 0% 90%;
 	}
 }
 
-/* Your existing scrollbar utilities */
 @layer utilities {
 	::-webkit-scrollbar {
 		@apply h-1 w-1;
 	}
+
 	::-webkit-scrollbar-track {
 		@apply bg-neutral-200 dark:bg-neutral-700;
 	}
+
 	::-webkit-scrollbar-thumb {
 		@apply rounded bg-neutral-400 dark:bg-neutral-600;
 	}
+
 	::-webkit-scrollbar-thumb:hover {
 		@apply bg-neutral-500 dark:bg-neutral-500;
 	}
@@ -120,92 +49,21 @@
 	@apply bg-neutral-100 dark:bg-neutral-800;
 }
 
-@keyframes expand {
-	from {
-		max-height: 0;
-		opacity: 0;
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes reveal {
+		from {
+			opacity: 0;
+			transform: translateY(var(--distance, 30px));
+		}
 	}
-	to {
-		max-height: 2000px; /* Use a value that's definitely larger than your content */
-		opacity: 1;
+
+	.reveal {
+		animation: reveal 1s ease var(--delay, 0ms) backwards;
 	}
-}
 
-@keyframes collapse {
-	from {
-		max-height: 2000px;
-		opacity: 1;
+	.reveal-row {
+		--distance: 100%;
+		animation-duration: 0.5s;
+		animation-delay: min(var(--delay, 0ms), 400ms);
 	}
-	to {
-		max-height: 0;
-		opacity: 0;
-	}
-}
-
-.animate-expand {
-	animation: expand 300ms ease-in-out;
-	overflow: hidden;
-}
-
-.animate-collapse {
-	animation: collapse 300ms ease-in-out;
-	overflow: hidden;
-}
-
-.collapsible-content {
-	transition: grid-template-rows 300ms ease;
-}
-
-.astro-code {
-	@apply relative rounded-lg p-4 font-mono text-sm leading-7;
-	tab-size: 2;
-}
-
-/* Light theme */
-[data-theme="light"] .astro-code {
-	@apply border border-neutral-200 bg-white;
-}
-
-[data-theme="light"] .astro-code .line.highlighted {
-	@apply border-l-2 border-neutral-400 bg-neutral-100;
-}
-
-[data-theme="light"] .astro-code .word {
-	@apply bg-neutral-100;
-}
-
-/* Dark theme */
-[data-theme="dark"] .astro-code {
-	@apply bg-neutral-800;
-}
-
-[data-theme="dark"] .astro-code .line.highlighted {
-	@apply border-l-2 border-neutral-400 bg-neutral-700/50;
-}
-
-[data-theme="dark"] .astro-code .word {
-	@apply bg-neutral-700/50;
-}
-
-/* Copy button */
-.astro-code-content {
-	@apply relative;
-}
-
-.rehype-pretty-copy {
-	@apply absolute right-2 top-2 rounded p-1.5;
-	@apply border text-xs opacity-0 transition-opacity duration-200;
-	@apply dark:border-neutral-700 dark:hover:border-neutral-600;
-	@apply border-neutral-300 hover:border-neutral-400;
-}
-
-.astro-code:hover .copy-button {
-	@apply opacity-100;
-}
-
-#reset-font {
-	/* Eliminate any default spacing */
-	font-size-adjust: 0.5; /* Adjusts x-height relative to cap height */
-	/* Optionally, you can add */
-	vertical-align: baseline;
 }

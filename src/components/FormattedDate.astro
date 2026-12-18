@@ -1,17 +1,17 @@
 ---
-import { getFormattedDate } from "@/utils/date";
+import { siteConfig } from "@/site-config";
 import type { HTMLAttributes } from "astro/types";
 
 type Props = HTMLAttributes<"time"> & {
-  date: Date;
-  dateTimeOptions?: Intl.DateTimeFormatOptions;
+	date: Date;
+	dateTimeOptions?: Intl.DateTimeFormatOptions;
 };
 
-const { date, dateTimeOptions, ...attrs } = Astro.props;
-
-const options = dateTimeOptions;
-
-const postDate = getFormattedDate(date, options);
+const { date, dateTimeOptions = siteConfig.date.options, ...attrs } = Astro.props;
+const formatted = date.toLocaleDateString(siteConfig.date.locale, {
+	...dateTimeOptions,
+	timeZone: "UTC",
+});
 ---
 
-<time datetime={date.toISOString()} {...attrs}>{postDate}</time>
+<time datetime={date.toISOString()} {...attrs}>{formatted}</time>

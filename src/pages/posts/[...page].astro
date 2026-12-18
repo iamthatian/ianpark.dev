@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Paginator from "@/components/Paginator.astro";
+import PostPreview from "@/components/blog/PostPreview.astro";
+import { getAllPosts, groupPostsByYear } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
+import { menuLinks } from "@/site-config";
+import type { GetStaticPaths, Page } from "astro";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	return paginate(await getAllPosts(), { pageSize: 50 });
+}) satisfies GetStaticPaths;
+
+interface Props {
+	page: Page<CollectionEntry<"post">>;
+}
+
+const { page } = Astro.props;
+const groups = groupPostsByYear(page.data);
+const meta = {
+	description: "Read my collection of posts and the things that interest me",
+	title: menuLinks.posts.title,
+	type: "posts",
+} as const;
+---
+
+<PageLayout meta={meta}>
+	<h1 class="sr-only">{meta.title}</h1>
+	<section
+		class="group/archive mt-6 sm:ml-20 sm:mt-16 sm:border-l sm:border-neutral-300"
+		aria-label="Blog post list"
+	>
+		{
+			groups.map(([year, posts], i) => (
+				<div class="group/years mb-8 flex flex-col last:mb-0 sm:mb-0 sm:block">
+					<h2 class="mb-2 px-1 sm:absolute sm:-mx-20 sm:mb-0 sm:select-none">
+						<span class="rounded-md p-1 text-xl font-bold transition group-hover/years:bg-neutral-100 dark:group-hover/years:bg-neutral-800">
+							{year}
+						</span>
+					</h2>
+					<ul class="space-y-1.5 text-start sm:ml-6 sm:group-hover/archive:text-textColorFaded">
+						{posts.map((post, j) => (
+							<li
+								class="reveal reveal-row"
+								style={{ "--delay": `${(i + 1) * 150 + (j + 1) * 50}ms` }}
+							>
+								<PostPreview post={post} />
+							</li>
+						))}
+					</ul>
+				</div>
+			))
+		}
+	</section>
+	<Paginator prev={page.url.prev} next={page.url.next} />
+</PageLayout>

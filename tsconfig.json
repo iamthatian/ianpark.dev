@@ -1,36 +1,21 @@
-// {
-//   "include": [".astro/types.d.ts", "**/*"],
-//   "exclude": ["dist"]
-// 	"compilerOptions": {
-// 		"baseUrl": ".",
-// 		"lib": ["es2022", "dom", "dom.iterable"],
-// 		"paths": {
-// 			"@/*": ["./src/*"],
-// 			"@/assets/*": ["src/assets/*"],
-// 			"@/components/*": ["src/components/*"],
-// 			"@/data/*": ["src/data/*"],
-// 			"@/layouts/*": ["src/layouts/*"],
-// 			"@/utils/*": ["src/utils/*"],
-// 			"@/types": ["src/types.ts"],
-// 			"@/site-config": ["src/site.config.ts"]
-// 		},
-// 		"jsx": "react-jsx",
-// 		"jsxImportSource": "react"
-// 	},
-// 	"exclude": ["node_modules", "**/node_modules/*", ".vscode", "dist"]
-// }
 {
-	"extends": "astro/tsconfigs/strictest",
-	"compilerOptions": {
-		"lib": ["es2022", "dom", "dom.iterable"],
-		"paths": {
-			"@/*": ["./src/*"]
-		},
-		"jsx": "react-jsx",
-		"jsxImportSource": "react",
-		"esModuleInterop": true,
-		"allowSyntheticDefaultImports": true
-	},
-	"include": [".astro/types.d.ts", "**/*"],
-	"exclude": ["node_modules", "**/node_modules/*", ".vscode", "dist"]
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "lib": [
+      "es2022",
+      "dom",
+      "dom.iterable"
+    ],
+    "paths": {
+      "@/site-config": ["src/site.config.ts"],
+      "@/*": ["src/*"]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "**/node_modules/*",
+    ".vscode",
+    "dist"
+  ]
 }

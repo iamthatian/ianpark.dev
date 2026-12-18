@@ -1,59 +1,41 @@
-{/* Inlined to avoid FOUC. This is a parser blocking script. */}
 <script is:inline>
-const lightModePref = window.matchMedia("(prefers-color-scheme: light)");
+	// Apply before paint and keep the new document in sync after Astro navigation.
+	(() => {
+		const system = window.matchMedia("(prefers-color-scheme: dark)");
+		let preference;
+		try {
+			const saved = localStorage.getItem("theme");
+			if (saved === "light" || saved === "dark") preference = saved;
+		} catch {
+			// Storage can be unavailable in private browsing.
+		}
 
-function getSystemTheme() {
-  return lightModePref.matches ? "light" : "dark";
-}
+		function applyTheme() {
+			const theme = preference ?? (system.matches ? "dark" : "light");
+			const root = document.documentElement;
+			root.dataset.theme = theme;
+			const background = getComputedStyle(root).getPropertyValue("--theme-bg");
+			document
+				.querySelector('meta[name="theme-color"]')
+				?.setAttribute("content", `hsl(${background})`);
+			document
+				.querySelector("#theme-toggle")
+				?.setAttribute("aria-checked", String(theme === "dark"));
+		}
 
-function getUserPref() {
-  const storedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
-  // Default to system if no theme is stored
-  return storedTheme || "system";
-}
-
-function setTheme(newTheme) {
-  if (!["light", "dark", "system"].includes(newTheme)) {
-    return console.warn(
-      `Invalid theme value '${newTheme}' received. Expected 'light', 'dark', or 'system'.`
-    );
-  }
-
-  const root = document.documentElement;
-  const effectiveTheme = newTheme === "system" ? getSystemTheme() : newTheme;
-
-  // Store the user's actual preference
-  if (typeof localStorage !== "undefined") {
-    localStorage.setItem("theme", newTheme);
-  }
-
-  // If the effective theme is already set, exit early
-  if (effectiveTheme === root.getAttribute("data-theme")) {
-    return;
-  }
-
-  root.setAttribute("data-theme", effectiveTheme);
-  const colorThemeMetaTag = document.querySelector("meta[name='theme-color']");
-  const bgColour = getComputedStyle(document.body).getPropertyValue("--theme-bg");
-  colorThemeMetaTag.setAttribute("content", `hsl(${bgColour})`);
-}
-
-// initial setup
-setTheme(getUserPref());
-
-// View Transitions hook to restore theme
-document.addEventListener("astro:after-swap", () => setTheme(getUserPref()));
-
-// listen for theme-change custom event, fired from ThemeToggle component
-document.addEventListener("theme-change", (e) => {
-  setTheme(e.detail.theme);
-});
-
-// listen for prefers-color-scheme change
-lightModePref.addEventListener("change", () => {
-  // Only update if the user has selected "system" theme
-  if (localStorage.getItem("theme") === "system") {
-    setTheme("system");
-  }
-});
+		applyTheme();
+		document.addEventListener("astro:page-load", applyTheme);
+		document.addEventListener("astro:after-swap", applyTheme);
+		system.addEventListener("change", applyTheme);
+		document.addEventListener("click", (event) => {
+			if (!event.target.closest("#theme-toggle")) return;
+			preference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+			applyTheme();
+			try {
+				localStorage.setItem("theme", preference);
+			} catch {
+				// Keep the choice for this session even if it cannot be saved.
+			}
+		});
+	})();
 </script>

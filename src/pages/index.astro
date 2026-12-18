@@ -1,0 +1,37 @@
+---
+import SocialList from "@/components/SocialList.astro";
+import PageLayout from "@/layouts/Base.astro";
+// TODO: re-import `menuLinks` when re-enabling Writings and Work links below
+import { siteConfig } from "@/site-config";
+---
+
+<PageLayout meta={{ title: siteConfig.title, type: "home" }}>
+	<section class="mt-24 font-light sm:mt-16">
+		<h1 class="reveal mb-2 text-2xl text-textColorFaded [--delay:50ms] sm:mb-0.5">
+			{siteConfig.author}
+		</h1>
+		<p class="reveal mb-2 text-3xl [--delay:200ms] sm:mb-0.5">
+			Shaping ideas into code, with every keystroke a rhythm of thought. Guided by Emacs, driven by
+			curiosity.
+		</p>
+		<p class="reveal mb-2 font-sans text-xl text-textColorFaded [--delay:300ms] sm:text-lg">
+			{/* TODO: re-enable Writings and Work links later */}
+			A hub for my Writings{/* <a
+				href={menuLinks.posts.path}
+				class="-mx-1 rounded-md p-1 text-textColor underline decoration-neutral-400 underline-offset-4 transition sm:hover:bg-neutral-100 sm:dark:hover:bg-neutral-800"
+				>{menuLinks.posts.title}</a
+			> */}, Work{/* <a
+				href={menuLinks.about.path}
+				class="-mx-1 rounded-md p-1 text-textColor underline decoration-neutral-400 underline-offset-4 transition sm:hover:bg-neutral-100 sm:dark:hover:bg-neutral-800"
+				>Work</a
+			> */}, and Inspirations.
+		</p>
+		<SocialList />
+	</section>
+</PageLayout>
+
+<style>
+	section {
+		font-family: "Alice", serif;
+	}
+</style>
