@@ -22,7 +22,7 @@
 		"@fontsource-variable/eb-garamond": "^5.1.1",
 		"@fontsource-variable/inter": "^5.1.0",
 		"@fontsource/alice": "^5.1.0",
-		"@fontsource/lobster": "^5.1.0",
+		"@fontsource/lobster": "^6.0.1",
 		"astro": "4.15.12",
 		"astro-expressive-code": "^0.37.0",
 		"astro-robots-txt": "^1.0.0",
